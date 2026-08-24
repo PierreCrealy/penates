@@ -1,5 +1,5 @@
 import { Head } from '@inertiajs/react';
-import { MenuBar } from '@/components/menu-bar';
+import MenuBar from '@/components/menu-bar';
 
 export default function Welcome() {
     return (
