@@ -1,0 +1,74 @@
+import { Head, Link } from '@inertiajs/react';
+import { ArrowUpDown, Refrigerator, Salad } from 'lucide-react';
+import * as React from 'react';
+
+import PageHeader from '@/components/page-header';
+import AppLayout from '@/layouts/app-layout';
+import { index as movementsIndex } from '@/routes/movements';
+import { index as productsIndex } from '@/routes/products';
+import { index as storagesIndex } from '@/routes/storages';
+
+/**
+ * VERSO — la face sombre, avec zone laterale : un outil de gestion dense,
+ * pense pour un usage pose.
+ *
+ * Coquille : route `Route::inertia` sans controleur (voir routes/web.php).
+ */
+const SECTIONS = [
+    {
+        label: 'Produits',
+        description: 'Ce que contient la maison.',
+        url: productsIndex.url(),
+        icon: Salad,
+    },
+    {
+        label: 'Stockages',
+        description: 'Ou les choses sont rangees.',
+        url: storagesIndex.url(),
+        icon: Refrigerator,
+    },
+    {
+        label: 'Mouvements',
+        description: 'Ce qui entre et ce qui sort.',
+        url: movementsIndex.url(),
+        icon: ArrowUpDown,
+    },
+];
+
+export default function Stock() {
+    return (
+        <>
+            <Head title="Gestion des stocks" />
+
+            <PageHeader
+                title="Gestion des stocks"
+                description="Vue d ensemble."
+            />
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {SECTIONS.map(({ label, description, url, icon: Icon }) => (
+                    <Link
+                        key={url}
+                        href={url}
+                        prefetch
+                        className="flex flex-col gap-2 rounded-lg border border-border bg-background p-5 transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                    >
+                        <Icon
+                            size={18}
+                            strokeWidth={2}
+                            className="text-muted-foreground"
+                        />
+                        <span className="text-sm font-medium text-foreground">
+                            {label}
+                        </span>
+                        <span className="text-xs text-muted-foreground">
+                            {description}
+                        </span>
+                    </Link>
+                ))}
+            </div>
+        </>
+    );
+}
+
+Stock.layout = (page: React.ReactNode) => <AppLayout>{page}</AppLayout>;

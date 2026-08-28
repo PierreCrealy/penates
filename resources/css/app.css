@@ -3,9 +3,249 @@
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
-@theme {
+/*
+|--------------------------------------------------------------------------
+| Variante sombre
+|--------------------------------------------------------------------------
+|
+| Par defaut Tailwind v4 branche `dark:` sur `prefers-color-scheme`. Ici la
+| tonalite est portee par une FACE (recto clair / verso sombre), donc par un
+| conteneur et non par le systeme : on redefinit la variante sur la classe.
+|
+*/
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+|--------------------------------------------------------------------------
+| Palette — source unique
+|--------------------------------------------------------------------------
+|
+| C'est le SEUL endroit ou une couleur est ecrite en dur. Les composants
+| n'utilisent que des utilitaires semantiques (bg-background, text-foreground,
+| border-border, bg-paper...). Pour rehabiller l'application, il suffit de
+| modifier les valeurs ci-dessous : rien d'autre n'est a reprendre.
+|
+| Les valeurs sont en oklch(L C H) — L = clarte 0..1, C = saturation,
+| H = teinte en degres. Une palette neutre a C = 0 : donner une teinte a
+| toute l'interface revient a monter C et fixer H sur chaque token.
+|
+| `.light` est declare explicitement (et pas seulement via `:root`) pour que la
+| tonalite soit toujours portee par un conteneur : une feuille claire posee
+| dans un environnement sombre doit pouvoir reprendre la main sur les tokens.
+|
+*/
+:root,
+.light {
+    --radius: 0.75rem;
+
+    /* Le plan de travail : le fond sur lequel la feuille est posee. */
+    --canvas: oklch(0.97 0 0);
+
+    /* La feuille elle-meme, et son liset. */
+    --paper: oklch(1 0 0);
+    --paper-edge: oklch(0.145 0 0 / 12%);
+
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-foreground: oklch(0.985 0 0);
+
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.708 0 0);
+
+    /* Couleur d'accent de la marque (liens, mises en avant). */
+    --brand: oklch(0.577 0.226 32);
+}
+
+/*
+| Le verso. Applique par la classe `.dark` sur la feuille et sur le plan de
+| travail — jamais par le systeme d'exploitation.
+*/
+.dark {
+    --canvas: oklch(0.115 0 0);
+
+    --paper: oklch(0.205 0 0);
+    --paper-edge: oklch(1 0 0 / 14%);
+
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+
+    --destructive: oklch(0.704 0.191 22.216);
+    --destructive-foreground: oklch(0.985 0 0);
+
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+
+    --brand: oklch(0.66 0.2 30);
+}
+
+/*
+|--------------------------------------------------------------------------
+| Exposition a Tailwind
+|--------------------------------------------------------------------------
+|
+| `@theme inline` est obligatoire ici : les tokens referencent d'autres
+| variables CSS, qui doivent etre resolues au point d'usage pour que `.dark`
+| puisse les redefinir.
+|
+*/
+@theme inline {
     --font-sans:
         'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
+
+    --color-canvas: var(--canvas);
+    --color-paper: var(--paper);
+    --color-paper-edge: var(--paper-edge);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-brand: var(--brand);
+
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+
+    /* Reglages du mouvement de la pile — voir paper-stack.tsx. */
+    --ease-paper: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    html {
+        background-color: var(--canvas);
+    }
+
+    body {
+        @apply bg-canvas text-foreground;
+    }
+}
+
+/*
+|--------------------------------------------------------------------------
+| Mouvement de la sidebar
+|--------------------------------------------------------------------------
+|
+| Radix demonte le panneau a la fermeture en attendant la fin d'une ANIMATION
+| (pas d'une transition) : ces keyframes sont donc necessaires, et non un
+| simple `transition-transform`. Elles ciblent les `data-slot` poses par
+| sheet.tsx, ce qui garde le TSX en utilitaires purs.
+|
+*/
+@keyframes overlay-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes overlay-out {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes panel-in {
+    from {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes panel-out {
+    to {
+        transform: translateX(100%);
+    }
+}
+
+@layer components {
+    [data-slot='sheet-overlay'][data-state='open'] {
+        animation: overlay-in 250ms var(--ease-paper);
+    }
+
+    [data-slot='sheet-overlay'][data-state='closed'] {
+        animation: overlay-out 200ms var(--ease-paper);
+    }
+
+    [data-slot='sheet-content'][data-state='open'] {
+        animation: panel-in 300ms var(--ease-paper);
+    }
+
+    [data-slot='sheet-content'][data-state='closed'] {
+        animation: panel-out 250ms var(--ease-paper);
+    }
+}
+
+/*
+| Respect de `prefers-reduced-motion`. La pile de feuilles se replie en fondu
+| cote React (voir use-reduced-motion.ts) ; ici on neutralise le glissement de
+| la sidebar sans casser le demontage Radix, qui a besoin d'une animation.
+*/
+@media (prefers-reduced-motion: reduce) {
+    [data-slot='sheet-content'][data-state='open'] {
+        animation: overlay-in 120ms linear;
+    }
+
+    [data-slot='sheet-content'][data-state='closed'] {
+        animation: overlay-out 120ms linear;
+    }
 }

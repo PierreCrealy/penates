@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Grocery;
 use App\Models\Movement;
 use App\Models\Product;
 use App\Models\ProductStorage;
@@ -31,5 +32,7 @@ class DatabaseSeeder extends Seeder
         ProductStorage::factory(50)->create();
 
         Movement::factory(100)->create();
+
+        Grocery::factory(25)->create();
     }
 }
