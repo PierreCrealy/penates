@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\web\GroceryController;
 use App\Http\Controllers\web\MovementController;
 use App\Http\Controllers\web\ProductController;
@@ -18,10 +19,13 @@ Route::inertia('/', 'welcome')->name('home');
 | cote client dans resources/js/lib/faces.ts, indexee par nom de composant.
 |
 */
-// Route::inertia('/courses', 'shopping-list')->name('shopping-list');
-Route::inertia('/stocks', 'stock')->name('stock');
 
 Route::group(['prefix' => '', 'middleware' => []], function () {
+
+    Route::group(['prefix' => 'home', 'as' => 'home.'], function () {
+        Route::get('', [HomeController::class, 'index'])->name('index');
+    });
+
     Route::group(['prefix' => 'products', 'as' => 'products.'], function () {
         Route::get('', [ProductController::class, 'index'])->name('index');
         Route::get('create', [ProductController::class, 'create'])->name('create');

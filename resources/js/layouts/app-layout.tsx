@@ -5,6 +5,7 @@ import FaceSwitchButton from '@/components/face-switch-button';
 import PaperStack from '@/components/paper-stack';
 import { usePaperStack } from '@/hooks/use-paper-stack';
 import { cn } from '@/lib/utils';
+import ReturnBackButton from '@/components/return-back-button';
 
 /**
  * Chassis commun a toutes les pages.
@@ -56,6 +57,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 chromeFace.tone === 'dark' ? 'dark' : 'light',
             )}
         >
+            <ReturnBackButton />
+
             <main className="mx-auto flex h-full w-full max-w-5xl flex-1 p-4 md:p-8 lg:p-12">
                 <PaperStack stack={stack}>{children}</PaperStack>
             </main>

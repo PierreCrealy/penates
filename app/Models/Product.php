@@ -34,7 +34,7 @@ class Product extends Model
     ];
 
     protected $casts = [
-        'expired_at' => 'datetime:Y-m-d'
+        'expired_at' => 'datetime:d/m/Y'
     ];
 
     public function movements(): HasMany

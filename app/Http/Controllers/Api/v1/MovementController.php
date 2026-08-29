@@ -12,14 +12,13 @@ class MovementController extends Controller
 {
     public function index()
     {
-        return MovementResource::collection(Movement::with(['product', 'storage'])->get());
+        return MovementResource::collection(Movement::with(['product'])->get());
     }
 
     public function store(MovementRequest $request)
     {
         $data = [
             'product_id' => $request->input('product_id'),
-            'storage_id' => $request->input('storage_id'),
             'quantity'   => $request->input('quantity'),
             'before'     => $request->input('before'),
             'after'      => $request->input('after'),
@@ -30,14 +29,13 @@ class MovementController extends Controller
 
     public function show(Movement $movement)
     {
-        return new MovementResource($movement->load(['product', 'storage']));
+        return new MovementResource($movement->load(['product']));
     }
 
     public function update(MovementRequest $request, Movement $movement)
     {
         $data = [
             'product_id' => $request->input('product_id'),
-            'storage_id' => $request->input('storage_id'),
             'quantity'   => $request->input('quantity'),
             'before'     => $request->input('before'),
             'after'      => $request->input('after'),

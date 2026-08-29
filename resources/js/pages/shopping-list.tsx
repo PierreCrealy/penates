@@ -51,15 +51,19 @@ export default function ShoppingList({groceries}: {groceries: Grocery[]}) {
                 title="Liste de courses"
                 description="Ce qu il reste a acheter."
                 actions={
-                <>
-                    <button
-                        type="button"
-                        onClick={() => router.delete(destroyAllGrocery())}
-                        className="rounded-lg border px-2 py-1 hover:bg-accent"
-                    >
-                        Vider
-                    </button>
-                </>
+                    <>
+                        {groceries.length > 0 && (
+                            <button
+                                type="button"
+                                onClick={() =>
+                                    router.delete(destroyAllGrocery())
+                                }
+                                className="rounded-lg border px-2 py-1 hover:bg-accent"
+                            >
+                                Vider
+                            </button>
+                        )}
+                    </>
                 }
             />
 
@@ -130,7 +134,7 @@ export default function ShoppingList({groceries}: {groceries: Grocery[]}) {
                                 {item.name}
                             </button>
                             <button
-                                className="rounded-lg px-4 py-3 hover:border"
+                                className="px-4 py-3"
                                 onClick={() => handleSubmit(item)}
                             >
                                 <Trash size={16} />

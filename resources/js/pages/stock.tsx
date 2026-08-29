@@ -7,6 +7,7 @@ import AppLayout from '@/layouts/app-layout';
 import { index as movementsIndex } from '@/routes/movements';
 import { index as productsIndex } from '@/routes/products';
 import { index as storagesIndex } from '@/routes/storages';
+import type { Product } from '@/types';
 
 /**
  * VERSO — la face sombre, avec zone laterale : un outil de gestion dense,
@@ -35,15 +36,37 @@ const SECTIONS = [
     },
 ];
 
-export default function Stock() {
+
+
+export default function Stock({firstToExpireSoon}: {firstToExpireSoon: Product}) {
     return (
         <>
             <Head title="Gestion des stocks" />
 
-            <PageHeader
-                title="Gestion des stocks"
-                description="Vue d ensemble."
-            />
+
+
+            <hr className="my-4" />
+
+            <div className="my-8 grid grid-cols-1 gap-4">
+                <div className="flex flex-col gap-2 rounded-lg border border-border bg-background p-5">
+                    <div className="flex items-center justify-between gap-2">
+                        <h2 className="text-lg font-medium text-foreground">
+                            Produit expirant bientot
+                        </h2>
+                        {firstToExpireSoon.expired_at}
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                        <p className="text-sm text-muted-foreground">
+                            | {firstToExpireSoon.name}
+                        </p>
+                        <p className="text-sm text-muted-foreground">
+                            {firstToExpireSoon.quantity} dans {firstToExpireSoon.storages?.map(storage => storage.name)}
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <hr className="my-4" />
 
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {SECTIONS.map(({ label, description, url, icon: Icon }) => (

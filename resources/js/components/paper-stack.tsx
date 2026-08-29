@@ -128,7 +128,7 @@ export default function PaperStack({ stack, children }: PaperStackProps) {
                                transition, sinon le mouvement claque au lieu de glisser. */
                             'transition-[translate,rotate,scale,opacity]',
                             'will-change-[translate,rotate,scale]',
-                            tone === 'dark' ? 'dark' : 'light',
+                            // tone === 'dark' ? 'dark' : 'light',
                             !isLive && !isArriving && 'pointer-events-none',
                             sheetPosition(role, peeking, reducedMotion),
                         )}
@@ -137,9 +137,10 @@ export default function PaperStack({ stack, children }: PaperStackProps) {
                             transitionTimingFunction: 'var(--ease-paper)',
                         }}
                     >
-                        <div className="h-full overflow-y-auto p-6 md:p-10">
+                        <div className="h-full p-6 md:p-10">
                             {isDeparting && ghost !== null && (
                                 <div
+                                    className="h-full"
                                     dangerouslySetInnerHTML={{ __html: ghost }}
                                 />
                             )}
@@ -148,7 +149,9 @@ export default function PaperStack({ stack, children }: PaperStackProps) {
                                 (isTargetLoaded ? children : <PaperSkeleton />)}
 
                             {isLive && (
-                                <div ref={liveContentRef}>{children}</div>
+                                <div ref={liveContentRef} className="h-full">
+                                    {children}
+                                </div>
                             )}
                         </div>
                     </div>

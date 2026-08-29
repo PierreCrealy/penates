@@ -49,7 +49,7 @@ export default function FaceSwitchButton({
                 onFocus={() => peek(true)}
                 onBlur={() => peek(false)}
                 className={cn(
-                    'group flex h-12 items-center gap-2 rounded-full px-4',
+                    'group flex h-12 items-center rounded-full px-4',
                     'bg-primary text-primary-foreground shadow-lg',
                     'text-xs font-medium transition-all duration-300 ease-out',
                     'hover:shadow-xl focus-visible:ring-2 focus-visible:ring-ring',
@@ -60,9 +60,9 @@ export default function FaceSwitchButton({
                 <Layers size={18} strokeWidth={2} className="shrink-0" />
                 <span
                     className={cn(
-                        'max-w-0 overflow-hidden whitespace-nowrap opacity-0',
+                        'ml-0 max-w-0 overflow-hidden whitespace-nowrap opacity-0',
                         'transition-all duration-300 ease-out',
-                        'group-hover:max-w-[180px] group-hover:opacity-100',
+                        'group-hover:max-w-[180px] group-hover:ml-2 group-hover:opacity-100',
                         'group-focus-visible:max-w-[180px] group-focus-visible:opacity-100',
                     )}
                 >

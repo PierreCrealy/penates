@@ -1,4 +1,4 @@
-import { stock } from '@/routes';
+import { index as homeIndex } from '@/routes/home';
 import { index as groceriesIndex } from '@/routes/groceries';
 
 /**
@@ -38,7 +38,7 @@ export const FACES: Record<FaceId, FaceDefinition> = {
         id: 'stock',
         label: 'Gestion des stocks',
         tone: 'dark',
-        url: stock.url(),
+        url: homeIndex.url(),
         hasSidebar: true,
     },
 };

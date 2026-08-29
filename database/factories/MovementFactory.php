@@ -12,12 +12,15 @@ class MovementFactory extends Factory
 
     public function definition(): array
     {
+        $before   = $this->faker->randomFloat(2, 0, 200);
+        $quantity = $this->faker->randomFloat(2, -100, 100);
+        $after    = $before + $quantity;
+
         return [
-            'product_id' => $this->faker->randomNumber(),
-            'storage_id' => $this->faker->randomNumber(),
-            'quantity' => $this->faker->randomFloat(),
-            'before' => $this->faker->randomFloat(),
-            'after' => $this->faker->randomFloat(),
+            'product_id' => $this->faker->numberBetween(1,25),
+            'quantity' => $quantity,
+            'before' => $before,
+            'after' => $after,
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
         ];

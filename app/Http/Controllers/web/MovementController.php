@@ -12,7 +12,7 @@ class MovementController extends Controller
 {
     public function index()
     {
-        $movements = Movement::with(['product', 'storage'])->get();
+        $movements = Movement::with(['product'])->get();
 
         return Inertia::render('movements/index', compact('movements'));
     }
@@ -26,7 +26,6 @@ class MovementController extends Controller
     {
         $data = [
             'product_id' => $request->input('product_id'),
-            'storage_id' => $request->input('storage_id'),
             'quantity'   => $request->input('quantity'),
             'before'     => $request->input('before'),
             'after'      => $request->input('after'),
@@ -46,7 +45,6 @@ class MovementController extends Controller
     {
         $data = [
             'product_id' => $request->input('product_id'),
-            'storage_id' => $request->input('storage_id'),
             'quantity'   => $request->input('quantity'),
             'before'     => $request->input('before'),
             'after'      => $request->input('after'),

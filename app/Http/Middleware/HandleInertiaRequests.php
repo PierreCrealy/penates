@@ -16,6 +16,8 @@ class HandleInertiaRequests extends Middleware
      */
     protected $rootView = 'app';
 
+    private const array ROUTES_WITH_RETURN = ['storages.index', 'movements.index', 'products.index'];
+
     /**
      * Determines the current asset version.
      *
@@ -35,12 +37,25 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        // \Log::info(print_r($request->session()->all(), true));
+
+        $previousUrl   = $request->session()->get('_previous.url');
+        // $currentUrl    = $request->url();
+        $currentRoute  = $request->route()->getName();
+
+        // \Log::info(print_r([$previousUrl, $currentUrl, $currentRoute], true));
+
+        $hasPreviousUrl = $previousUrl && in_array($currentRoute, self::ROUTES_WITH_RETURN);
+
+        \Log::info(print_r([$hasPreviousUrl], true));
+
         return [
             ...parent::share($request),
             'name' => config('app.name'),
             'auth' => [
                 'user' => $request->user(),
             ],
+            'previousUrl' => $hasPreviousUrl ? $previousUrl : null,
         ];
     }
 }

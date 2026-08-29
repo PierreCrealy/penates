@@ -10,7 +10,6 @@ class MovementRequest extends FormRequest
     {
         return [
             'product_id' => ['required', 'exists:products'],
-            'storage_id' => ['required', 'exists:storages'],
             'quantity'   => ['required', 'numeric'],
             'before'     => ['required', 'numeric'],
             'after'      => ['required', 'numeric'],

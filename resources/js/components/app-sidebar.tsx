@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import * as React from 'react';
 
+import BellNotification from '@/components/bell-notification';
 import {
     Sheet,
     SheetContent,
@@ -16,7 +17,7 @@ import {
     SheetTitle,
 } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
-import { stock } from '@/routes';
+import { index as homeIndex } from '@/routes/home';
 import { index as movementsIndex } from '@/routes/movements';
 import { index as productsIndex } from '@/routes/products';
 import { index as storagesIndex } from '@/routes/storages';
@@ -26,7 +27,7 @@ import { index as storagesIndex } from '@/routes/storages';
  * le menu ; les URLs viennent de Wayfinder, jamais ecrites en dur.
  */
 const NAV_ITEMS = [
-    { label: 'Vue d ensemble', url: stock.url(), icon: LayoutGrid },
+    { label: 'Vue d ensemble', url: homeIndex.url(), icon: LayoutGrid },
     { label: 'Produits', url: productsIndex.url(), icon: Salad },
     { label: 'Stockages', url: storagesIndex.url(), icon: Refrigerator },
     { label: 'Mouvements', url: movementsIndex.url(), icon: ArrowUpDown },
@@ -109,19 +110,31 @@ export type SidebarTriggerProps = {
  */
 export function SidebarTrigger({ onClick }: SidebarTriggerProps) {
     return (
-        <button
-            type="button"
-            onClick={onClick}
-            aria-label="Ouvrir la navigation"
-            className={cn(
-                'fixed top-6 right-6 z-40 flex size-10 items-center justify-center',
-                'rounded-full bg-paper text-foreground shadow-sm ring-1 ring-paper-edge',
-                'transition-colors hover:bg-accent hover:text-accent-foreground',
-                'focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
-                'md:top-10 md:right-10',
-            )}
-        >
-            <Menu size={18} strokeWidth={2} />
-        </button>
+        /*
+         * Bloc ancre par son bord DROIT : la largeur ne peut croitre que vers la
+         * gauche. Quand le libelle de la cloche se deploie au survol, le bouton
+         * de navigation — dernier enfant — reste donc exactement en place.
+         *
+         * Pas de hauteur imposee ici : c'est le plus grand enfant qui la donne,
+         * et les deux ont le meme gabarit (size-10 / h-10) pour que le bouton
+         * retrouve sa position d'origine au pixel pres.
+         */
+        <div className="fixed top-6 right-6 z-40 flex items-center gap-3 md:top-10 md:right-10">
+            <BellNotification />
+
+            <button
+                type="button"
+                onClick={onClick}
+                aria-label="Ouvrir la navigation"
+                className={cn(
+                    'flex size-10 shrink-0 items-center justify-center',
+                    'rounded-full bg-paper text-foreground shadow-sm ring-1 ring-paper-edge',
+                    'transition-colors hover:bg-accent hover:text-accent-foreground',
+                    'focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+                )}
+            >
+                <Menu size={18} strokeWidth={2} />
+            </button>
+        </div>
     );
 }
