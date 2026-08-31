@@ -18,6 +18,7 @@ class MovementFactory extends Factory
 
         return [
             'product_id' => $this->faker->numberBetween(1,25),
+            'storage_id' => $this->faker->numberBetween(1,5),
             'quantity' => $quantity,
             'before' => $before,
             'after' => $after,

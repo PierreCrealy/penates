@@ -14,6 +14,17 @@ export default function StoragesIndex({ storages }: { storages: Storage[] }) {
             <PageHeader
                 title="Stockages"
                 description={storages.length + ' emplacement(s).'}
+                actions={
+                    <>
+                        <button
+                            type="button"
+                            onClick={() => console.log('click')}
+                            className="rounded-lg border px-2 py-1 hover:bg-accent"
+                        >
+                            Ajouter
+                        </button>
+                    </>
+                }
             />
 
             {storages.length === 0 ? (

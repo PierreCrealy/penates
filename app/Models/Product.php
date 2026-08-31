@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Eloquent;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -37,6 +38,10 @@ class Product extends Model
         'expired_at' => 'datetime:d/m/Y'
     ];
 
+    protected $appends = [
+        'quantity'
+    ];
+
     public function movements(): HasMany
     {
         return $this->hasMany(Movement::class);
@@ -44,17 +49,25 @@ class Product extends Model
 
     public function storages(): BelongsToMany
     {
-        return $this->belongsToMany(Storage::class, 'product_storages', 'product_id', 'storage_id')
-                    ->withPivot('quantity');
+        return $this->belongsToMany(Storage::class, 'product_storages', 'product_id', 'storage_id');
     }
 
-    public function getQuantityAttribute()
-    {
-        if ($this->relationLoaded('storages')) {
-            return $this->storages->sum('pivot.quantity') ?? 0;
-        }
+//    public function getQuantityAttribute()
+//    {
+//        return $this->movements->sum('quantity') ?? 0;
+//    }
 
-        return $this->storages()->sum('product_storages.quantity') ?? 0;
+    protected function quantity(): Attribute
+    {
+        return Attribute::get(function (): float {
+            if ($this->movements_sum_quantity !== null) {
+                return (float)$this->movements_sum_quantity;
+            }
+
+            return ((float)($this->relationLoaded('movements')
+                ? $this->movements->sum('quantity')
+                : $this->movements()->sum('quantity'))) ?? 0;
+        });
     }
 
     public function registerMediaConversions(?Media $media = null): void

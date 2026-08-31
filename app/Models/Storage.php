@@ -30,8 +30,7 @@ class Storage extends Model
 
     public function products(): BelongsToMany
     {
-        return $this->belongsToMany(Product::class, 'product_storages', 'storage_id', 'product_id')
-                    ->withPivot('quantity');
+        return $this->belongsToMany(Product::class, 'product_storages', 'storage_id', 'product_id');
     }
 
     public function movements(): HasMany

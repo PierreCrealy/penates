@@ -11,7 +11,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $id
  * @property int $product_id
  * @property int $storage_id
- * @property float $quantity
  * @property string $created_at
  * @property string $updated_at
  * @property Product $product
@@ -26,7 +25,6 @@ class ProductStorage extends Model
     protected $fillable = [
         'product_id',
         'storage_id',
-        'quantity',
     ];
 
     public function product(): BelongsTo

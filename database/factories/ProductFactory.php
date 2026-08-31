@@ -14,7 +14,6 @@ class ProductFactory extends Factory
     {
         return [
             'name' => $this->faker->name(),
-            'quantity' => $this->faker->randomFloat(),
             'expired_at' => Carbon::now(),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),

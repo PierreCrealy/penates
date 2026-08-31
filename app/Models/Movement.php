@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $created_at
  * @property string $updated_at
  * @property Product $product
+ * @property Storage $storage
  *
  * @mixin Eloquent
  */
@@ -26,6 +27,7 @@ class Movement extends Model
 
     protected $fillable = [
         'product_id',
+        'storage_id',
         'quantity',
         'before',
         'after',
@@ -34,5 +36,10 @@ class Movement extends Model
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class);
+    }
+
+    public function storage(): BelongsTo
+    {
+        return $this->belongsTo(Storage::class);
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\web;
+namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ProductRequest;
@@ -26,7 +26,6 @@ class ProductController extends Controller
     {
         $data = [
             'name'       => $request->input('name'),
-            'quantity'   => $request->input('quantity'),
             'expired_at' => $request->input('expired_at'),
         ];
 
@@ -45,7 +44,6 @@ class ProductController extends Controller
     {
         $data = [
             'name'       => $request->input('name'),
-            'quantity'   => $request->input('quantity'),
             'expired_at' => $request->input('expired_at'),
         ];
 

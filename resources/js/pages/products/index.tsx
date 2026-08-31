@@ -18,6 +18,17 @@ export default function ProductsIndex({ products }: { products: Product[] }) {
             <PageHeader
                 title="Produits"
                 description={products.length + ' reference(s).'}
+                actions={
+                    <>
+                        <button
+                            type="button"
+                            onClick={() => console.log('click')}
+                            className="rounded-lg border px-2 py-1 hover:bg-accent"
+                        >
+                            Ajouter
+                        </button>
+                    </>
+                }
             />
 
             {products.length === 0 ? (

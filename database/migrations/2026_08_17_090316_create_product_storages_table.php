@@ -9,7 +9,6 @@ return new class extends Migration {
     {
         Schema::create('product_storages', function (Blueprint $table) {
             $table->id();
-            $table->float('quantity');
             $table->foreignId('product_id');
             $table->foreignId('storage_id');
             $table->timestamps();

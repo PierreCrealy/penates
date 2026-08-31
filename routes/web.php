@@ -1,10 +1,10 @@
 <?php
 
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\web\GroceryController;
-use App\Http\Controllers\web\MovementController;
-use App\Http\Controllers\web\ProductController;
-use App\Http\Controllers\web\StorageController;
+use App\Http\Controllers\Web\GroceryController;
+use App\Http\Controllers\Web\HomeController;
+use App\Http\Controllers\Web\MovementController;
+use App\Http\Controllers\Web\ProductController;
+use App\Http\Controllers\Web\StorageController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');

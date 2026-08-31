@@ -43,8 +43,6 @@ export default function Stock({firstToExpireSoon}: {firstToExpireSoon: Product})
         <>
             <Head title="Gestion des stocks" />
 
-
-
             <hr className="my-4" />
 
             <div className="my-8 grid grid-cols-1 gap-4">
@@ -60,7 +58,17 @@ export default function Stock({firstToExpireSoon}: {firstToExpireSoon: Product})
                             | {firstToExpireSoon.name}
                         </p>
                         <p className="text-sm text-muted-foreground">
-                            {firstToExpireSoon.quantity} dans {firstToExpireSoon.storages?.map(storage => storage.name)}
+                            {firstToExpireSoon.quantity} &nbsp;
+                            {(firstToExpireSoon.storages?.length ?? 0) > 0 ? (
+                                <>
+                                    dans &nbsp;
+                                    {firstToExpireSoon.storages?.map(
+                                        (storage) => storage.name,
+                                    )}
+                                </>
+                            ) : (
+                                ''
+                            )}
                         </p>
                     </div>
                 </div>

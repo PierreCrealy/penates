@@ -20,8 +20,6 @@ class ProductStorageFactory extends Factory
 
             'product_id' => Product::factory(),
             'storage_id' => Storage::factory(),
-
-            'quantity' => $this->faker->randomFloat(),
         ];
     }
 }
