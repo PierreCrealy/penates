@@ -49,7 +49,7 @@ export default function Stock({firstToExpireSoon}: {firstToExpireSoon: Product})
                 <div className="flex flex-col gap-2 rounded-lg border border-border bg-background p-5">
                     <div className="flex items-center justify-between gap-2">
                         <h2 className="text-lg font-medium text-foreground">
-                            Produit expirant bientot
+                            Produit au plus proche de sa DLC
                         </h2>
                         {firstToExpireSoon.expired_at}
                     </div>

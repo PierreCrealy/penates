@@ -9,10 +9,9 @@ class MovementRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'product_id' => ['required', 'exists:products'],
+            'product_id' => ['required', 'exists:products,id'],
+            'storage_id' => ['required', 'exists:storages,id'],
             'quantity'   => ['required', 'numeric'],
-            'before'     => ['required', 'numeric'],
-            'after'      => ['required', 'numeric'],
         ];
     }
 

@@ -5,13 +5,18 @@ import * as React from 'react';
 import PageHeader from '@/components/page-header';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import AppLayout from '@/layouts/app-layout';
-import type { Movement } from '@/types';
+import MovementsCreate from '@/pages/movements/create';
+import type { Movement, Product, Storage } from '@/types';
 
 /** Coquille branchee sur MovementController::index. */
 export default function MovementsIndex({
     movements,
+    products,
+    storages
 }: {
     movements: Movement[];
+    products: Product[];
+    storages: Storage[];
 }) {
     return (
         <>
@@ -23,13 +28,7 @@ export default function MovementsIndex({
                     description={movements.length + ' operation(s).'}
                     actions={
                         <>
-                            <button
-                                type="button"
-                                onClick={() => console.log('click')}
-                                className="rounded-lg border px-2 py-1 hover:bg-accent"
-                            >
-                                Ajouter
-                            </button>
+                            <MovementsCreate products={products} storages={storages}/>
                         </>
                     }
                 />

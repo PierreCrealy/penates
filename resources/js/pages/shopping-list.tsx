@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils';
 import { update as updateGrocery, store as storeGrocery, destroy as destroyGrocery, destroyAll as destroyAllGrocery } from '@/routes/groceries';
 
 import type { Grocery } from '@/types';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 /**
  * RECTO — la face claire, sans zone laterale : elle se veut lisible d'un coup
@@ -47,102 +48,106 @@ export default function ShoppingList({groceries}: {groceries: Grocery[]}) {
         <>
             <Head title="Liste de courses" />
 
-            <PageHeader
-                title="Liste de courses"
-                description="Ce qu il reste a acheter."
-                actions={
-                    <>
-                        {groceries.length > 0 && (
-                            <button
-                                type="button"
-                                onClick={() =>
-                                    router.delete(destroyAllGrocery())
-                                }
-                                className="rounded-lg border px-2 py-1 hover:bg-accent"
-                            >
-                                Vider
-                            </button>
-                        )}
-                    </>
-                }
-            />
-
-            <div className="mb-8 flex flex-col items-start gap-4 pb-6">
-                <p>Ajouter un item sur votre liste de courses.</p>
-
-                <Form
-                    {...storeGrocery.form()}
-                    resetOnSuccess
-                    options={{ preserveScroll: true }}
-                    className="flex w-full flex-col gap-2"
-                >
-                    {({ processing, errors }) => (
-                        <div className="flex flex-row justify-between">
-                            <input
-                                name="name"
-                                required
-                                disabled={processing}
-                                className="border-b-2"
-                            />
-                            {errors.name && (
-                                <p className="text-xs text-destructive">
-                                    {errors.name}
-                                </p>
+            <div className="flex h-full flex-col">
+                <PageHeader
+                    title="Liste de courses"
+                    description="Ce qu il reste a acheter."
+                    actions={
+                        <>
+                            {groceries.length > 0 && (
+                                <button
+                                    type="button"
+                                    onClick={() =>
+                                        router.delete(destroyAllGrocery())
+                                    }
+                                    className="rounded-lg border px-2 py-1 hover:bg-accent"
+                                >
+                                    Vider
+                                </button>
                             )}
+                        </>
+                    }
+                />
 
-                            <input type="hidden" name="checked" value={0} />
+                <div className="mb-8 flex flex-col items-start gap-4 pb-6">
+                    <p>Ajouter un item sur votre liste de courses.</p>
 
-                            <button
-                                type="submit"
-                                className="mr-0 rounded-lg border px-2 py-1 hover:bg-accent"
-                            >
-                                Ajouter
-                            </button>
-                        </div>
-                    )}
-                </Form>
-            </div>
-
-            <ul className="flex flex-col gap-2">
-                {groceries.map((item) => {
-                    return (
-                        <li
-                            key={item.id}
-                            className="flex w-full flex-row justify-between gap-4"
-                        >
-                            <button
-                                type="button"
-                                onClick={() => handleUpdate(item)}
-                                aria-pressed={item.checked}
-                                className={cn(
-                                    'flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left',
-                                    'border border-border text-sm transition-colors',
-                                    'focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
-                                    item.checked
-                                        ? 'bg-muted text-muted-foreground line-through'
-                                        : 'bg-background text-foreground hover:bg-accent',
-                                )}
-                            >
-                                <span
-                                    className={cn(
-                                        'size-4 shrink-0 rounded-full border',
-                                        item.checked
-                                            ? 'border-transparent bg-primary'
-                                            : 'border-border',
-                                    )}
+                    <Form
+                        {...storeGrocery.form()}
+                        resetOnSuccess
+                        options={{ preserveScroll: true }}
+                        className="flex w-full flex-col gap-2"
+                    >
+                        {({ processing, errors }) => (
+                            <div className="flex flex-row justify-between">
+                                <input
+                                    name="name"
+                                    required
+                                    disabled={processing}
+                                    className="border-b-2"
                                 />
-                                {item.name}
-                            </button>
-                            <button
-                                className="px-4 py-3"
-                                onClick={() => handleSubmit(item)}
-                            >
-                                <Trash size={16} />
-                            </button>
-                        </li>
-                    );
-                })}
-            </ul>
+                                {errors.name && (
+                                    <p className="text-xs text-destructive">
+                                        {errors.name}
+                                    </p>
+                                )}
+
+                                <input type="hidden" name="checked" value={0} />
+
+                                <button
+                                    type="submit"
+                                    className="mr-0 rounded-lg border px-2 py-1 hover:bg-accent"
+                                >
+                                    Ajouter
+                                </button>
+                            </div>
+                        )}
+                    </Form>
+                </div>
+
+                <ScrollArea className="-mr-4 min-h-0 flex-1 pr-4">
+                    <ul className="flex flex-col gap-2">
+                        {groceries.map((item) => {
+                            return (
+                                <li
+                                    key={item.id}
+                                    className="flex w-full flex-row justify-between gap-4"
+                                >
+                                    <button
+                                        type="button"
+                                        onClick={() => handleUpdate(item)}
+                                        aria-pressed={item.checked}
+                                        className={cn(
+                                            'flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left',
+                                            'border border-border text-sm transition-colors',
+                                            'focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+                                            item.checked
+                                                ? 'bg-muted text-muted-foreground line-through'
+                                                : 'bg-background text-foreground hover:bg-accent',
+                                        )}
+                                    >
+                                        <span
+                                            className={cn(
+                                                'size-4 shrink-0 rounded-full border',
+                                                item.checked
+                                                    ? 'border-transparent bg-primary'
+                                                    : 'border-border',
+                                            )}
+                                        />
+                                        {item.name}
+                                    </button>
+                                    <button
+                                        className="px-4 py-3"
+                                        onClick={() => handleSubmit(item)}
+                                    >
+                                        <Trash size={16} />
+                                    </button>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </ScrollArea>
+            </div>
         </>
     );
 }

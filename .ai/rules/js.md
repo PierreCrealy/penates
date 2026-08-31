@@ -20,3 +20,12 @@ Pour ajouter/modifier une face : editer `resources/js/lib/faces.ts` (definition 
 La tonalite claire/sombre est portee par les faces via les classes `.light`/`.dark` sur un conteneur — jamais par `prefers-color-scheme`. Les couleurs vivent uniquement dans `resources/css/app.css` ; aucun hexa en dur dans un composant.
 
 Chaque page doit declarer le layout persistant : `Page.layout = (page) => <AppLayout>{page}</AppLayout>`. Sans cela l'animation ne peut pas enjamber la visite Inertia.
+
+## Wayfinder : ne pas regenerer a la main sans --with-form
+`vite.config.ts` declare `wayfinder({ formVariants: true })`, mais cette option ne vaut QUE pour les generations declenchees par le plugin Vite.
+
+`php artisan wayfinder:generate` tout court repart des defauts de la CLI, ou `--with-form` est desactive : il ecrase les fichiers en supprimant toutes les variantes `.form()`. Symptome : `storeMovement.form is not a function` sur du code qui marchait.
+
+Preferer `npm run dev` / `npm run build` pour regenerer. En ligne de commande, toujours `php artisan wayfinder:generate --with-form`.
+
+`resources/js/actions` et `resources/js/routes` sont gitignores : en cas de doute, `rm -rf` puis regenerer (ca nettoie aussi les residus de casse apres un renommage de namespace, ex. `Controllers/web/` vs `Controllers/Web/`).

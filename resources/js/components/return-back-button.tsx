@@ -18,16 +18,16 @@ export default function ReturnBackButton() {
     if (isMobile || !previousUrl) {
         return null;
     }
-    const press = () => {
+    const handlePress = () => {
         router.visit(previousUrl, {preserveState: false})
     };
 
     return (
-        <div className="fixed top-6 left-6 z-40 md:left-10 md:top-10">
+        <div className="fixed top-6 left-6 z-40 md:top-10 md:left-10">
             <button
                 type="button"
                 aria-label={`Retourner sur la page précédente`}
-                onClick={press}
+                onClick={handlePress}
                 className={cn(
                     'group flex h-12 items-center rounded-full px-4',
                     'bg-primary text-primary-foreground shadow-lg',
@@ -42,7 +42,7 @@ export default function ReturnBackButton() {
                     className={cn(
                         'ml-0 max-w-0 overflow-hidden whitespace-nowrap opacity-0',
                         'transition-all duration-300 ease-out',
-                        'group-hover:max-w-[180px] group-hover:ml-2 group-hover:opacity-100',
+                        'group-hover:ml-2 group-hover:max-w-[180px] group-hover:opacity-100',
                         'group-focus-visible:max-w-[180px] group-focus-visible:opacity-100',
                     )}
                 >
