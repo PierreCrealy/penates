@@ -18,9 +18,9 @@ class ProductController extends Controller
                             ->get();
 
         $storages   = Storage::query()->orderBy('name')->get();
-        $or_storage = $storage ?? null;
+        $currentStorage = $storage ?? null;
 
-        return Inertia::render('products/index', compact('products', 'storages', 'or_storage'));
+        return Inertia::render('products/index', compact('products', 'storages', 'currentStorage'));
     }
 
     public function show(Product $product)
@@ -30,15 +30,14 @@ class ProductController extends Controller
 
     public function update(ProductRequest $request, Product $product)
     {
-        $data = [
-            'name'       => $request->input('name'),
-            'expired_at' => $request->input('expired_at'),
-        ];
+        $product->update($request->validated());
 
-        $product->update($data);
-        $product->storages()->sync($request->input('storages'));
+        if ($request->input('storage_id')) {
+            //$product->storages()->detach();
+            $product->storages()->sync($request->input('storage_id'), ['created_at' => now(), 'updated_at' => now()]);
+        }
 
-        return Inertia::render('products/update', compact('product'));
+        return redirect()->route('products.index', ['storage' => $request->input('storage_id')]);
     }
 
     public function create()
@@ -66,7 +65,7 @@ class ProductController extends Controller
             ]);
         }
 
-        return redirect()->route('products.index', ['storage' => $request->input('or_storage_id') ?? null]);
+        return redirect()->route('products.index', ['storage' => $request->input('current_storage_id') ?? null]);
     }
 
     public function destroy(Product $product)

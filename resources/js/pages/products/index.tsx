@@ -1,9 +1,11 @@
-import { Head, Link, router } from '@inertiajs/react';
+import { Head, router } from '@inertiajs/react';
+import { Trash } from 'lucide-react';
 import * as React from 'react';
 
 import PageHeader from '@/components/page-header';
+import { Button } from '@/components/ui/button';
 import {
-    Item, ItemActions,
+    Item,
     ItemContent,
     ItemDescription,
     ItemGroup,
@@ -12,19 +14,17 @@ import {
 } from '@/components/ui/item';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import AppLayout from '@/layouts/app-layout';
-import type { Product, Storage } from '@/types';
-import ProductsCreate from '@/pages/products/create';
+import ProductFormDrawer from '@/pages/products/product-form-drawer';
 import { destroy as destroyProduct } from '@/routes/products';
 import { destroy as destroyStorage } from '@/routes/storages';
-import { Trash } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import type { Product, Storage } from '@/types';
 
 /**
  * Coquille branchee sur ProductController::index. Elle vit sur le verso : la
  * tonalite et la zone laterale lui viennent de lib/faces.ts, elle n a rien a
  * declarer.
  */
-export default function ProductsIndex({ storages, products, or_storage }: { products: Product[], storages: Storage[], or_storage: Storage | null | undefined }) {
+export default function ProductsIndex({ storages, products, currentStorage }: { products: Product[], storages: Storage[], currentStorage: Storage | null | undefined }) {
 
     const handleDeleteProduct = (item: Product) => {
         if (!window.confirm(`Supprimer "${item.name}" ? Cette action est irréversible.`)) {
@@ -64,24 +64,31 @@ export default function ProductsIndex({ storages, products, or_storage }: { prod
 
             <div className="flex h-full flex-col">
                 <PageHeader
-                    title="Produits"
-                    description={products.length + ' reference(s).'}
+                    title={currentStorage ? currentStorage.name : 'Produits'}
+                    description={
+                        products.length + ' référence(s) de produit(s).'
+                    }
                     actions={
                         <>
                             <div className="flex flex-row items-center gap-4">
-                                {or_storage && (
+                                {currentStorage && (
                                     <Button
                                         variant="default"
                                         onClick={() =>
-                                            handleDeleteStorage(or_storage)
+                                            handleDeleteStorage(currentStorage)
                                         }
                                     >
                                         Supprimer ce stockage
                                     </Button>
                                 )}
-                                <ProductsCreate
+                                <ProductFormDrawer
                                     storages={storages}
-                                    or_storage={or_storage ?? null}
+                                    currentStorage={currentStorage ?? null}
+                                    trigger={
+                                        <Button variant="outline">
+                                            Ajouter
+                                        </Button>
+                                    }
                                 />
                             </div>
                         </>
@@ -96,45 +103,58 @@ export default function ProductsIndex({ storages, products, or_storage }: { prod
                     <ScrollArea className="-mr-4 min-h-0 flex-1 pr-4">
                         <ItemGroup className="gap-4">
                             {products.map((product) => (
-                                <Link
-                                    href="#"
-                                    className="col-span-1 flex flex-col rounded-lg border border-border bg-background transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-                                >
-                                    <Item key={product.id} variant="outline">
-                                        <ItemMedia variant="image">
-                                            <img
-                                                src="https://images.unsplash.com/photo-1650804068570-7fb2e3dbf888?q=80&w=640&auto=format&fit=crop"
-                                                alt={product.name}
-                                                width={32}
-                                                height={32}
-                                                className="object-cover grayscale"
-                                            />
-                                        </ItemMedia>
-                                        <ItemContent>
-                                            <ItemTitle className="line-clamp-1">
-                                                {product.name}
-                                            </ItemTitle>
-                                            <ItemDescription>
-                                                Fake description.
-                                            </ItemDescription>
-                                        </ItemContent>
-                                        <ItemContent className="flex-none text-center">
-                                            <ItemDescription>
-                                                {product.quantity}
-                                            </ItemDescription>
-                                        </ItemContent>
-                                        <ItemActions>
-                                            <button
-                                                className="px-4 py-3"
-                                                onClick={() =>
-                                                    handleDeleteProduct(product)
+                                <>
+                                    <div className="flex w-full flex-row justify-between gap-4">
+                                        <Item
+                                            key={product.id}
+                                            variant="outline"
+                                            className="transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                                        >
+                                            <ProductFormDrawer
+                                                storages={storages}
+                                                product={product}
+                                                trigger={
+                                                    <div className="flex flex-1 items-center gap-4 rounded-lg text-left">
+                                                        <ItemMedia variant="image">
+                                                            <img
+                                                                src="https://images.unsplash.com/photo-1650804068570-7fb2e3dbf888?q=80&w=640&auto=format&fit=crop"
+                                                                alt={
+                                                                    product.name
+                                                                }
+                                                                width={32}
+                                                                height={32}
+                                                                className="object-cover grayscale"
+                                                            />
+                                                        </ItemMedia>
+                                                        <ItemContent>
+                                                            <ItemTitle className="line-clamp-1">
+                                                                {product.name}
+                                                            </ItemTitle>
+                                                            <ItemDescription>
+                                                                …
+                                                            </ItemDescription>
+                                                        </ItemContent>
+                                                        <ItemContent className="flex-none text-center">
+                                                            <ItemDescription>
+                                                                {
+                                                                    product.quantity
+                                                                }
+                                                            </ItemDescription>
+                                                        </ItemContent>
+                                                    </div>
                                                 }
-                                            >
-                                                <Trash size={16} />
-                                            </button>
-                                        </ItemActions>
-                                    </Item>
-                                </Link>
+                                            />
+                                        </Item>
+                                        <button
+                                            className="px-4 py-3"
+                                            onClick={() =>
+                                                handleDeleteProduct(product)
+                                            }
+                                        >
+                                            <Trash size={16} />
+                                        </button>
+                                    </div>
+                                </>
                             ))}
                         </ItemGroup>
                     </ScrollArea>

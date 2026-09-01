@@ -31,16 +31,9 @@ class MovementController extends Controller
 
     public function update(MovementRequest $request, Movement $movement)
     {
-        $data = [
-            'product_id' => $request->input('product_id'),
-            'quantity'   => $request->input('quantity'),
-            'before'     => $request->input('before'),
-            'after'      => $request->input('after'),
-        ];
+        $movement->update($request->validated());
 
-        $movement->update($data);
-
-        return Inertia::render('movements/update', compact('movement'));
+        return redirect()->route('movements.index');
     }
 
     public function create()
