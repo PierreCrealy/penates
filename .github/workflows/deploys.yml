@@ -1,4 +1,4 @@
-name: tests
+name: deploys
 
 on:
   push:
@@ -16,6 +16,3 @@ jobs:
     steps:
       - name: Deploy last version
         run: make deploy
-
-#      - name: Run CI Checks
-#        run: composer ci:check
