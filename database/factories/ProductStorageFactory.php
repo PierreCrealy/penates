@@ -18,8 +18,8 @@ class ProductStorageFactory extends Factory
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
 
-            'product_id' => Product::factory(),
-            'storage_id' => Storage::factory(),
+            'product_id' => $this->faker->numberBetween(1,25),
+            'storage_id' => $this->faker->numberBetween(1,5),
         ];
     }
 }

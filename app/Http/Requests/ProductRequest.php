@@ -11,10 +11,10 @@ class ProductRequest extends FormRequest
         return [
             'name'           => ['required'],
             'expired_at'     => ['required'],
-            'movements'      => ['nullable', 'array'],
-            'movements.*.id' => ['nullable', 'exists:movements,id'],
-            'storages'       => ['nullable', 'array'],
-            'storages.*.id'  => ['nullable', 'exists:storages,id'],
+            'storage_id'     => ['nullable', 'exists:storages,id'],
+            'quantity'       => ['nullable', 'numeric'],
+//            'storages'       => ['nullable', 'array'],
+//            'storages.*.id'  => ['nullable', 'exists:storages,id'],
         ];
     }
 

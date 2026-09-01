@@ -10,7 +10,6 @@ class StorageRequest extends FormRequest
     {
         return [
             'name'          => ['required'],
-            'slug'          => ['required'],
             'products'      => ['nullable', 'array'],
             'products.*.id' => ['nullable', 'exists:products,id']
         ];

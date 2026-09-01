@@ -13,7 +13,7 @@ class StorageController extends Controller
 {
     public function index()
     {
-        $storages = Storage::with(['products'])->get();
+        $storages = Storage::with(['products', 'movements'])->get();
 
         return Inertia::render('storages/index', compact('storages'));
     }
@@ -43,11 +43,13 @@ class StorageController extends Controller
     public function store(StorageRequest $request)
     {
         $newStorage = Storage::create([
-            'name' => $request->input('name'),
+            ...$request->validated(),
             'slug' => Str::slug($request->input('name')),
         ]);
 
-        $newStorage->products()->attach($request->input('products'));
+        if ($request->input('products')) {
+            $newStorage->products()->attach($request->input('products'), ['created_at' => now(), 'updated_at' => now()]);
+        }
 
         return redirect()->route('storages.index');
     }

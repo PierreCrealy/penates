@@ -11,6 +11,7 @@ export type Storage = {
     created_at: string;
     updated_at: string;
     products?: Product[];
+    movements?: Movement[];
 };
 
 export type Product = {
@@ -27,12 +28,14 @@ export type Product = {
 export type Movement = {
     id: number;
     product_id: number;
+    storage_id: number;
     quantity: number;
     before: number;
     after: number;
     created_at: string;
     updated_at: string;
     product?: Product;
+    storage?: Storage;
 };
 
 export type Grocery = {

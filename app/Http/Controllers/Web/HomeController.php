@@ -13,6 +13,7 @@ class HomeController extends Controller
         $firstToExpireSoon = Product::query()
                                 ->with(['storages', 'movements'])
                                 ->withSum('movements', 'quantity')
+                                ->having('movements_sum_quantity', '>', 0)
                                 ->orderBy('expired_at')
                                 ->orderByDesc('movements_sum_quantity')
                                 ->first();

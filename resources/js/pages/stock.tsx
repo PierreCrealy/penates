@@ -76,27 +76,41 @@ export default function Stock({firstToExpireSoon}: {firstToExpireSoon: Product})
 
             <hr className="my-4" />
 
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {SECTIONS.map(({ label, description, url, icon: Icon }) => (
-                    <Link
-                        key={url}
-                        href={url}
-                        prefetch
-                        className="flex flex-col gap-2 rounded-lg border border-border bg-background p-5 transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-                    >
-                        <Icon
-                            size={18}
-                            strokeWidth={2}
-                            className="text-muted-foreground"
-                        />
-                        <span className="text-sm font-medium text-foreground">
-                            {label}
-                        </span>
-                        <span className="text-xs text-muted-foreground">
-                            {description}
-                        </span>
-                    </Link>
-                ))}
+            <div className="grid gap-4 lg:grid-cols-3">
+                <Link
+                    href={storagesIndex.url()}
+                    prefetch
+                    className="col-span-2 flex flex-col gap-2 rounded-lg border border-border bg-background p-5 transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                >
+                    <Refrigerator
+                        size={18}
+                        strokeWidth={2}
+                        className="text-muted-foreground"
+                    />
+                    <span className="text-sm font-medium text-foreground">
+                        Stockages
+                    </span>
+                    <span className="text-xs text-muted-foreground">
+                        Où les choses sont rangées.
+                    </span>
+                </Link>
+                <Link
+                    href={movementsIndex.url()}
+                    prefetch
+                    className="col-span-1 flex flex-col gap-2 rounded-lg border border-border bg-background p-5 transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                >
+                    <ArrowUpDown
+                        size={18}
+                        strokeWidth={2}
+                        className="text-muted-foreground"
+                    />
+                    <span className="text-sm font-medium text-foreground">
+                        Mouvements
+                    </span>
+                    <span className="text-xs text-muted-foreground">
+                        Ce qui entre et ce qui sort.
+                    </span>
+                </Link>
             </div>
         </>
     );
