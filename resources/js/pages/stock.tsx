@@ -12,31 +12,7 @@ import type { Product } from '@/types';
 /**
  * VERSO — la face sombre, avec zone laterale : un outil de gestion dense,
  * pense pour un usage pose.
- *
- * Coquille : route `Route::inertia` sans controleur (voir routes/web.php).
  */
-const SECTIONS = [
-    {
-        label: 'Produits',
-        description: 'Ce que contient la maison.',
-        url: productsIndex.url(),
-        icon: Salad,
-    },
-    {
-        label: 'Stockages',
-        description: 'Ou les choses sont rangees.',
-        url: storagesIndex.url(),
-        icon: Refrigerator,
-    },
-    {
-        label: 'Mouvements',
-        description: 'Ce qui entre et ce qui sort.',
-        url: movementsIndex.url(),
-        icon: ArrowUpDown,
-    },
-];
-
-
 
 export default function Stock({firstToExpireSoon}: {firstToExpireSoon: Product}) {
     return (
@@ -58,7 +34,7 @@ export default function Stock({firstToExpireSoon}: {firstToExpireSoon: Product})
                             | {firstToExpireSoon.name}
                         </p>
                         <p className="text-sm text-muted-foreground">
-                            {firstToExpireSoon.quantity} &nbsp;
+                            {firstToExpireSoon.quantity.toLocaleString()} &nbsp;
                             {(firstToExpireSoon.storages?.length ?? 0) > 0 ? (
                                 <>
                                     dans &nbsp;
@@ -79,7 +55,6 @@ export default function Stock({firstToExpireSoon}: {firstToExpireSoon: Product})
             <div className="grid gap-4 lg:grid-cols-3">
                 <Link
                     href={storagesIndex.url()}
-                    prefetch
                     className="col-span-2 flex flex-col gap-2 rounded-lg border border-border bg-background p-5 transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 >
                     <Refrigerator
@@ -96,7 +71,6 @@ export default function Stock({firstToExpireSoon}: {firstToExpireSoon: Product})
                 </Link>
                 <Link
                     href={movementsIndex.url()}
-                    prefetch
                     className="col-span-1 flex flex-col gap-2 rounded-lg border border-border bg-background p-5 transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 >
                     <ArrowUpDown

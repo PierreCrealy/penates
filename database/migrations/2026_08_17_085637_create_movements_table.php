@@ -9,8 +9,8 @@ return new class extends Migration {
     {
         Schema::create('movements', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('product_id');
-            $table->foreignId('storage_id');
+            $table->foreignId('product_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('storage_id')->constrained()->cascadeOnDelete();
             $table->float('quantity');
             $table->float('before');
             $table->float('after');

@@ -27,7 +27,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
 class Product extends Model
 {
     use HasFactory;
-    use InteractsWithMedia;
+    // use InteractsWithMedia;
 
     protected $fillable = [
         'name',
@@ -70,11 +70,11 @@ class Product extends Model
         });
     }
 
-    public function registerMediaConversions(?Media $media = null): void
-    {
-        $this
-            ->addMediaConversion('preview')
-            ->fit(Fit::Contain, 300, 300)
-            ->nonQueued();
-    }
+//    public function registerMediaConversions(?Media $media = null): void
+//    {
+//        $this
+//            ->addMediaConversion('preview')
+//            ->fit(Fit::Contain, 300, 300)
+//            ->nonQueued();
+//    }
 }

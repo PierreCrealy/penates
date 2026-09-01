@@ -1,9 +1,9 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, router } from '@inertiajs/react';
 import * as React from 'react';
 
 import PageHeader from '@/components/page-header';
 import {
-    Item,
+    Item, ItemActions,
     ItemContent,
     ItemDescription,
     ItemGroup,
@@ -14,6 +14,10 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import AppLayout from '@/layouts/app-layout';
 import type { Product, Storage } from '@/types';
 import ProductsCreate from '@/pages/products/create';
+import { destroy as destroyProduct } from '@/routes/products';
+import { destroy as destroyStorage } from '@/routes/storages';
+import { Trash } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 /**
  * Coquille branchee sur ProductController::index. Elle vit sur le verso : la
@@ -21,6 +25,39 @@ import ProductsCreate from '@/pages/products/create';
  * declarer.
  */
 export default function ProductsIndex({ storages, products, or_storage }: { products: Product[], storages: Storage[], or_storage: Storage | null | undefined }) {
+
+    const handleDeleteProduct = (item: Product) => {
+        if (!window.confirm(`Supprimer "${item.name}" ? Cette action est irréversible.`)) {
+            return;
+        }
+
+        router
+            .optimistic<{ products: Product[] }>((props) => ({
+                products: props.products.filter((p) => p.id !== item.id),
+            }))
+            .delete(destroyProduct({ product: item }), {
+                preserveScroll: true,
+            });
+    };
+
+    const handleDeleteStorage = (item: Storage) => {
+        if (
+            !window.confirm(
+                `Supprimer "${item.name}" (et tous ses produits liés) ? Cette action est irréversible.`,
+            )
+        ) {
+            return;
+        }
+
+        router
+            .optimistic<{ storages: Storage[] }>((props) => ({
+                storages: props.storages.filter((s) => s.id !== item.id),
+            }))
+            .delete(destroyStorage({ storage: item }), {
+                preserveScroll: true,
+            });
+    }
+
     return (
         <>
             <Head title="Produits" />
@@ -31,14 +68,29 @@ export default function ProductsIndex({ storages, products, or_storage }: { prod
                     description={products.length + ' reference(s).'}
                     actions={
                         <>
-                            <ProductsCreate storages={storages} or_storage={or_storage ?? null}/>
+                            <div className="flex flex-row items-center gap-4">
+                                {or_storage && (
+                                    <Button
+                                        variant="default"
+                                        onClick={() =>
+                                            handleDeleteStorage(or_storage)
+                                        }
+                                    >
+                                        Supprimer ce stockage
+                                    </Button>
+                                )}
+                                <ProductsCreate
+                                    storages={storages}
+                                    or_storage={or_storage ?? null}
+                                />
+                            </div>
                         </>
                     }
                 />
 
                 {products.length === 0 ? (
-                    <p className="rounded-lg border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
-                        Aucun produit enregistre.
+                    <p className="shrink-0 rounded-lg border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
+                        Aucun produit n'a encore été enregistré.
                     </p>
                 ) : (
                     <ScrollArea className="-mr-4 min-h-0 flex-1 pr-4">
@@ -71,6 +123,16 @@ export default function ProductsIndex({ storages, products, or_storage }: { prod
                                                 {product.quantity}
                                             </ItemDescription>
                                         </ItemContent>
+                                        <ItemActions>
+                                            <button
+                                                className="px-4 py-3"
+                                                onClick={() =>
+                                                    handleDeleteProduct(product)
+                                                }
+                                            >
+                                                <Trash size={16} />
+                                            </button>
+                                        </ItemActions>
                                     </Item>
                                 </Link>
                             ))}

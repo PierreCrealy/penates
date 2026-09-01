@@ -56,6 +56,7 @@ class StorageController extends Controller
 
     public function destroy(Storage $storage)
     {
+        $storage->products()->delete();
         $storage->delete();
 
         return redirect()->route('storages.index');

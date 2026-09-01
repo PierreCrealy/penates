@@ -2,8 +2,10 @@ import { Head, Link } from '@inertiajs/react';
 import * as React from 'react';
 
 import PageHeader from '@/components/page-header';
+import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import AppLayout from '@/layouts/app-layout';
+import StoragesCreate from '@/pages/storages/create';
 import { index as productsIndex } from '@/routes/products';
 import type { Storage } from '@/types';
 import {
@@ -14,7 +16,7 @@ import {
     ItemHeader,
     ItemTitle,
 } from '@/components/ui/item';
-import StoragesCreate from '@/pages/storages/create';
+
 /** Coquille branchee sur StorageController::index. */
 export default function StoragesIndex({ storages }: { storages: Storage[] }) {
     return (
@@ -37,14 +39,21 @@ export default function StoragesIndex({ storages }: { storages: Storage[] }) {
                     }
                     actions={
                         <>
-                            <StoragesCreate />
+                            <div className="flex flex-row gap-4 items-center">
+                                <Link href={productsIndex.url()}>
+                                    <Button variant="default">
+                                        Voir tous les produits
+                                    </Button>
+                                </Link>
+                                <StoragesCreate />
+                            </div>
                         </>
                     }
                 />
 
                 {storages.length === 0 ? (
                     <p className="rounded-lg border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
-                        Aucun stockage enregistre.
+                        Aucun stockage n'a encore été enregistré.
                     </p>
                 ) : (
                     <ScrollArea className="-mr-4 min-h-0 flex-1 pr-4">
@@ -53,8 +62,9 @@ export default function StoragesIndex({ storages }: { storages: Storage[] }) {
                                 <>
                                     <Link
                                         key={storage.id}
-                                        href={productsIndex.url({storage: storage})}
-                                        prefetch
+                                        href={productsIndex.url({
+                                            storage: storage,
+                                        })}
                                         className="col-span-1 flex flex-col gap-2 rounded-lg border border-border bg-background transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                                     >
                                         <Item

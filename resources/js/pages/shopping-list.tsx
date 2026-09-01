@@ -13,9 +13,6 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 /**
  * RECTO — la face claire, sans zone laterale : elle se veut lisible d'un coup
  * d'oeil, en magasin, sur telephone.
- *
- * Coquille : le contenu ci-dessous n'est pas branche sur le serveur. La route
- * est un `Route::inertia` sans controleur (voir routes/web.php).
  */
 
 export default function ShoppingList({groceries}: {groceries: Grocery[]}) {
@@ -34,7 +31,15 @@ export default function ShoppingList({groceries}: {groceries: Grocery[]}) {
             );
     }
 
-    const handleSubmit = (item: Grocery) => {
+    const handleDelete = (item: Grocery) => {
+        if (
+            !window.confirm(
+                `Supprimer "${item.name}" ? Cette action est irréversible.`,
+            )
+        ) {
+            return;
+        }
+
         router
             .optimistic<{ groceries: Grocery[] }>((props) => ({
                 groceries: props.groceries.filter((g) => g.id !== item.id),
@@ -105,48 +110,58 @@ export default function ShoppingList({groceries}: {groceries: Grocery[]}) {
                     </Form>
                 </div>
 
-                <ScrollArea className="-mr-4 min-h-0 flex-1 pr-4">
-                    <ul className="flex flex-col gap-2">
-                        {groceries.map((item) => {
-                            return (
-                                <li
-                                    key={item.id}
-                                    className="flex w-full flex-row justify-between gap-4"
-                                >
-                                    <button
-                                        type="button"
-                                        onClick={() => handleUpdate(item)}
-                                        aria-pressed={item.checked}
-                                        className={cn(
-                                            'flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left',
-                                            'border border-border text-sm transition-colors',
-                                            'focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
-                                            item.checked
-                                                ? 'bg-muted text-muted-foreground line-through'
-                                                : 'bg-background text-foreground hover:bg-accent',
-                                        )}
+                {groceries.length === 0 ? (
+                    <p className="shrink-0 rounded-lg border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
+                        Votre liste de courses est vide pour le moment.
+                    </p>
+                ) : (
+                    <ScrollArea className="-mr-4 min-h-0 flex-1 pr-4">
+                        <ul className="flex flex-col gap-2">
+                            {groceries.map((grocery) => {
+                                return (
+                                    <li
+                                        key={grocery.id}
+                                        className="flex w-full flex-row justify-between gap-4"
                                     >
-                                        <span
+                                        <button
+                                            type="button"
+                                            onClick={() =>
+                                                handleUpdate(grocery)
+                                            }
+                                            aria-pressed={grocery.checked}
                                             className={cn(
-                                                'size-4 shrink-0 rounded-full border',
-                                                item.checked
-                                                    ? 'border-transparent bg-primary'
-                                                    : 'border-border',
+                                                'flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left',
+                                                'border border-border text-sm transition-colors',
+                                                'focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+                                                grocery.checked
+                                                    ? 'bg-muted text-muted-foreground line-through'
+                                                    : 'bg-background text-foreground hover:bg-accent',
                                             )}
-                                        />
-                                        {item.name}
-                                    </button>
-                                    <button
-                                        className="px-4 py-3"
-                                        onClick={() => handleSubmit(item)}
-                                    >
-                                        <Trash size={16} />
-                                    </button>
-                                </li>
-                            );
-                        })}
-                    </ul>
-                </ScrollArea>
+                                        >
+                                            <span
+                                                className={cn(
+                                                    'size-4 shrink-0 rounded-full border',
+                                                    grocery.checked
+                                                        ? 'border-transparent bg-primary'
+                                                        : 'border-border',
+                                                )}
+                                            />
+                                            {grocery.name}
+                                        </button>
+                                        <button
+                                            className="px-4 py-3"
+                                            onClick={() =>
+                                                handleDelete(grocery)
+                                            }
+                                        >
+                                            <Trash size={16} />
+                                        </button>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </ScrollArea>
+                )}
             </div>
         </>
     );

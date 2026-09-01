@@ -28,14 +28,17 @@ export default function MovementsIndex({
                     description={movements.length + ' operation(s).'}
                     actions={
                         <>
-                            <MovementsCreate products={products} storages={storages}/>
+                            <MovementsCreate
+                                products={products}
+                                storages={storages}
+                            />
                         </>
                     }
                 />
 
                 {movements.length === 0 ? (
                     <p className="shrink-0 rounded-lg border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
-                        Aucun mouvement enregistre.
+                        Aucun mouvement n'a encore été enregistré.
                     </p>
                 ) : (
                     <ScrollArea className="-mr-4 min-h-0 flex-1 pr-4">
