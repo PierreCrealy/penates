@@ -1,8 +1,8 @@
 import { router, usePage } from '@inertiajs/react';
 import { ArrowLeft } from 'lucide-react';
 
-import { cn } from '@/lib/utils';
 import { useIsMobile } from '@/hooks/use-mobile';
+import { cn } from '@/lib/utils';
 
 interface PageProps {
     previousUrl: string;
@@ -18,6 +18,7 @@ export default function ReturnBackButton() {
     if (isMobile || !previousUrl) {
         return null;
     }
+
     const handlePress = () => {
         router.visit(previousUrl, {preserveState: false})
     };

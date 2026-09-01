@@ -1,5 +1,5 @@
-import { index as homeIndex } from '@/routes/home';
 import { index as groceriesIndex } from '@/routes/groceries';
+import { index as homeIndex } from '@/routes/home';
 
 /**
  * Une "face" est une feuille de la pile : une page Inertia autonome, avec sa

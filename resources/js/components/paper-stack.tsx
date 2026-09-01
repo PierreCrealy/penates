@@ -75,8 +75,8 @@ export type PaperStackProps = {
  */
 export default function PaperStack({ stack, children }: PaperStackProps) {
     const {
-        face,
-        upcoming,
+        // face,
+        // upcoming,
         phase,
         motion,
         liveSlot,
@@ -106,15 +106,15 @@ export default function PaperStack({ stack, children }: PaperStackProps) {
                     role = 'front';
                 }
 
-                let tone = upcoming.tone;
-
-                if (isDeparting) {
-                    tone = motion.from.tone;
-                } else if (isArriving) {
-                    tone = motion.to.tone;
-                } else if (isLive) {
-                    tone = face.tone;
-                }
+                // let tone = upcoming.tone;
+                //
+                // if (isDeparting) {
+                //     tone = motion.from.tone;
+                // } else if (isArriving) {
+                //     tone = motion.to.tone;
+                // } else if (isLive) {
+                //     tone = face.tone;
+                // }
 
                 return (
                     <div

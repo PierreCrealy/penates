@@ -3,9 +3,9 @@ import * as React from 'react';
 import AppSidebar, { SidebarTrigger } from '@/components/app-sidebar';
 import FaceSwitchButton from '@/components/face-switch-button';
 import PaperStack from '@/components/paper-stack';
+import ReturnBackButton from '@/components/return-back-button';
 import { usePaperStack } from '@/hooks/use-paper-stack';
 import { cn } from '@/lib/utils';
-import ReturnBackButton from '@/components/return-back-button';
 
 /**
  * Chassis commun a toutes les pages.

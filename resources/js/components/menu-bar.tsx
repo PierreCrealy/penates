@@ -1,6 +1,6 @@
+import { ReceiptText, ArrowUpDown, Refrigerator, Salad } from 'lucide-react';
 import * as React from 'react';
 import { cn } from '@/lib/utils';
-import { ReceiptText, ArrowUpDown, Refrigerator, Salad } from 'lucide-react';
 
 const NAV_ITEMS = [
     { id: 'products', label: 'Produits', icon: Salad },
