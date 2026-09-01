@@ -1,5 +1,5 @@
 deploy:
-	ssh o2switch 'cd sites/penates && git pull origin main && make install'
+	ssh o2switch 'cd ~/repositories/penates && git pull && cd ~/sites/penates && git pull && make install'
 
 install: vendor/autoload.php .env public/storage public/build/manifest.json
 	php artisan cache:clear
