@@ -7,7 +7,9 @@ use App\Http\Controllers\Web\ProductController;
 use App\Http\Controllers\Web\StorageController;
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('/', 'welcome')->name('home');
+// Route::inertia('/', 'welcome')->name('home');
+
+Route::redirect('/', '/home');
 
 /*
 |--------------------------------------------------------------------------

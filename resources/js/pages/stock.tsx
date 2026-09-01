@@ -11,41 +11,50 @@ import type { Product } from '@/types';
  * pense pour un usage pose.
  */
 
-export default function Stock({firstToExpireSoon}: {firstToExpireSoon: Product}) {
+export default function Stock({firstToExpireSoon}: {firstToExpireSoon: Product|null|undefined}) {
     return (
         <>
             <Head title="Gestion des stocks" />
 
             <hr className="my-4" />
-
-            <div className="my-8 grid grid-cols-1 gap-4">
-                <div className="flex flex-col gap-2 rounded-lg border border-border bg-background p-5">
-                    <div className="flex items-center justify-between gap-2">
-                        <h2 className="text-lg font-medium text-foreground">
-                            Produit au plus proche de sa DLC
-                        </h2>
-                        {firstToExpireSoon.expired_at}
-                    </div>
-                    <div className="flex items-center justify-between gap-2">
-                        <p className="text-sm text-muted-foreground">
-                            | {firstToExpireSoon.name}
-                        </p>
-                        <p className="text-sm text-muted-foreground">
-                            {firstToExpireSoon.quantity.toLocaleString()} &nbsp;
-                            {(firstToExpireSoon.storages?.length ?? 0) > 0 ? (
-                                <>
-                                    dans &nbsp;
-                                    {firstToExpireSoon.storages?.map(
-                                        (storage) => storage.name,
+            {firstToExpireSoon !== null ? (
+                <>
+                    <div className="my-8 grid grid-cols-1 gap-4">
+                        <div className="flex flex-col gap-2 rounded-lg border border-border bg-background p-5">
+                            <div className="flex items-center justify-between gap-2">
+                                <h2 className="text-lg font-medium text-foreground">
+                                    Produit au plus proche de sa DLC
+                                </h2>
+                                {firstToExpireSoon?.expired_at}
+                            </div>
+                            <div className="flex items-center justify-between gap-2">
+                                <p className="text-sm text-muted-foreground">
+                                    | {firstToExpireSoon?.name}
+                                </p>
+                                <p className="text-sm text-muted-foreground">
+                                    {firstToExpireSoon?.quantity.toLocaleString()}{' '}
+                                    &nbsp;
+                                    {(firstToExpireSoon?.storages?.length ?? 0) >
+                                    0 ? (
+                                        <>
+                                            dans &nbsp;
+                                            {firstToExpireSoon?.storages?.map(
+                                                (storage) => storage.name,
+                                            )}
+                                        </>
+                                    ) : (
+                                        ''
                                     )}
-                                </>
-                            ) : (
-                                ''
-                            )}
-                        </p>
+                                </p>
+                            </div>
+                        </div>
                     </div>
-                </div>
-            </div>
+                </>
+            ) : (
+                <p className="shrink-0 rounded-lg border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
+                    Aucun produit proche de sa DLC ou n'a été enregistré.
+                </p>
+            )}
 
             <hr className="my-4" />
 
