@@ -19,11 +19,6 @@ import { destroy as destroyProduct } from '@/routes/products';
 import { destroy as destroyStorage } from '@/routes/storages';
 import type { Product, Storage } from '@/types';
 
-/**
- * Coquille branchee sur ProductController::index. Elle vit sur le verso : la
- * tonalite et la zone laterale lui viennent de lib/faces.ts, elle n a rien a
- * declarer.
- */
 export default function ProductsIndex({ storages, products, currentStorage }: { products: Product[], storages: Storage[], currentStorage: Storage | null | undefined }) {
 
     const handleDeleteProduct = (item: Product) => {
@@ -131,7 +126,11 @@ export default function ProductsIndex({ storages, products, currentStorage }: { 
                                                                 {product.name}
                                                             </ItemTitle>
                                                             <ItemDescription>
-                                                                …
+                                                                {product.expired_at && (
+                                                                    <>
+                                                                        Expire le {product.expired_at}
+                                                                    </>
+                                                                )}
                                                             </ItemDescription>
                                                         </ItemContent>
                                                         <ItemContent className="flex-none text-center">

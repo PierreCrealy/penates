@@ -190,12 +190,12 @@ export default function ProductFormDrawer({
                                         <FieldGroup className="mb-8 grid grid-cols-1 gap-4">
                                             <Field>
                                                 <FieldLabel htmlFor="quantity">
-                                                    Quantité
+                                                    Quantité de départ
                                                 </FieldLabel>
                                                 <Input
                                                     id="quantity"
                                                     name="quantity"
-                                                    placeholder="0"
+                                                    placeholder="Quantité à assigner pour ce nouveau produit"
                                                 />
                                                 {errors.quantity && (
                                                     <span className="text-xs text-destructive">
