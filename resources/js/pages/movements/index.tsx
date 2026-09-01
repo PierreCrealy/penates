@@ -8,7 +8,6 @@ import AppLayout from '@/layouts/app-layout';
 import MovementsCreate from '@/pages/movements/create';
 import type { Movement, Product, Storage } from '@/types';
 
-/** Coquille branchee sur MovementController::index. */
 export default function MovementsIndex({
     movements,
     products,

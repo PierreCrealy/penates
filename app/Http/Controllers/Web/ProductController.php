@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\ProductRequest;
 use App\Models\Product;
 use App\Models\Storage;
-use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class ProductController extends Controller

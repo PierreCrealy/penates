@@ -23,12 +23,12 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select';
+import { toDateInputValue } from '@/lib/helpers';
 import {
     store as storeProduct,
     update as updateProduct,
 } from '@/routes/products';
 import type { Product, Storage } from '@/types';
-import { toDateInputValue } from '@/lib/helpers';
 
 type ProductForm = {
     name: string;

@@ -4,9 +4,7 @@ namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\GroceryRequest;
-use App\Http\Requests\MovementRequest;
 use App\Models\Grocery;
-use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 
 class GroceryController extends Controller

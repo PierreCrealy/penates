@@ -1,6 +1,5 @@
 import { Form } from '@inertiajs/react';
 import * as React from 'react';
-
 import { Button } from '@/components/ui/button';
 import {
     Drawer,
@@ -14,26 +13,13 @@ import {
 } from '@/components/ui/drawer';
 import {
     Field,
-    FieldError,
     FieldGroup,
     FieldLabel,
 } from '@/components/ui/field';
-
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import {
-    Select,
-    SelectContent,
-    SelectGroup,
-    SelectItem,
-    SelectLabel,
-    SelectTrigger,
-    SelectValue,
-} from '@/components/ui/select';
 import AppLayout from '@/layouts/app-layout';
 import { store as storeStorage } from '@/routes/storages';
 
-/** Coquille branchee sur MovementController::create. */
 
 type StorageForm = {
     name: string;

@@ -1,11 +1,8 @@
 import { Head, Link } from '@inertiajs/react';
-import { ArrowUpDown, Refrigerator, Salad } from 'lucide-react';
+import { ArrowUpDown, Refrigerator } from 'lucide-react';
 import * as React from 'react';
-
-import PageHeader from '@/components/page-header';
 import AppLayout from '@/layouts/app-layout';
 import { index as movementsIndex } from '@/routes/movements';
-import { index as productsIndex } from '@/routes/products';
 import { index as storagesIndex } from '@/routes/storages';
 import type { Product } from '@/types';
 

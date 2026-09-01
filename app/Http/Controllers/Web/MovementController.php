@@ -7,7 +7,6 @@ use App\Http\Requests\MovementRequest;
 use App\Models\Movement;
 use App\Models\Product;
 use App\Models\Storage;
-use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class MovementController extends Controller

@@ -14,13 +14,11 @@ import {
 } from '@/components/ui/drawer';
 import {
     Field,
-    FieldError,
     FieldGroup,
     FieldLabel,
 } from '@/components/ui/field';
 
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import {
     Select,
     SelectContent,
@@ -33,8 +31,6 @@ import {
 import AppLayout from '@/layouts/app-layout';
 import { store as storeMovement } from '@/routes/movements';
 import type { Product, Storage } from '@/types';
-
-/** Coquille branchee sur MovementController::create. */
 
 type MovementForm = {
     product_id: number;

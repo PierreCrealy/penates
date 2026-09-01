@@ -1,13 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 import * as React from 'react';
-
 import PageHeader from '@/components/page-header';
 import { Button } from '@/components/ui/button';
-import { ScrollArea } from '@/components/ui/scroll-area';
-import AppLayout from '@/layouts/app-layout';
-import StoragesCreate from '@/pages/storages/create';
-import { index as productsIndex } from '@/routes/products';
-import type { Storage } from '@/types';
 import {
     Item,
     ItemContent,
@@ -16,8 +10,12 @@ import {
     ItemHeader,
     ItemTitle,
 } from '@/components/ui/item';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import AppLayout from '@/layouts/app-layout';
+import StoragesCreate from '@/pages/storages/create';
+import { index as productsIndex } from '@/routes/products';
+import type { Storage } from '@/types';
 
-/** Coquille branchee sur StorageController::index. */
 export default function StoragesIndex({ storages }: { storages: Storage[] }) {
     return (
         <>

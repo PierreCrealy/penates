@@ -1,14 +1,12 @@
 import { Head, router, Form } from '@inertiajs/react';
 import { Trash } from 'lucide-react';
 import * as React from 'react';
-
 import PageHeader from '@/components/page-header';
+import { ScrollArea } from '@/components/ui/scroll-area';
 import AppLayout from '@/layouts/app-layout';
 import { cn } from '@/lib/utils';
 import { update as updateGrocery, store as storeGrocery, destroy as destroyGrocery, destroyAll as destroyAllGrocery } from '@/routes/groceries';
-
 import type { Grocery } from '@/types';
-import { ScrollArea } from '@/components/ui/scroll-area';
 
 /**
  * RECTO — la face claire, sans zone laterale : elle se veut lisible d'un coup
