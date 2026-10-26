@@ -1,13 +1,11 @@
-import { router, usePage } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { Bell } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
-
-import { index as notificationsIndex } from '@/routes/notifications';
-import type { Notification } from '@/types';
+import { index as alertsIndex } from '@/routes/alerts';
 
 interface PageProps {
-    notifications: Notification[];
+    unreadAlertsCount: number;
 }
 
 /**
@@ -23,23 +21,16 @@ interface PageProps {
  * pastille, toujours visible et cliquable.
  */
 export default function BellNotification() {
-    const { notifications } = usePage().props as unknown as PageProps;
-
-    const handleClick = () => {
-        router.get(notificationsIndex.url(), {
-            preserveScroll: true
-        });
-    };
+    const { unreadAlertsCount } = usePage().props as unknown as PageProps;
 
     return (
-        <button
-            type="button"
+        <Link
+            href={alertsIndex()}
             aria-label={
-                notifications.length > 0
-                    ? `Voir mes notifications (${notifications.length})`
+                unreadAlertsCount > 0
+                    ? `Voir mes notifications (${unreadAlertsCount})`
                     : 'Voir mes notifications'
             }
-            onClick={handleClick}
             className={cn(
                 'relative group flex h-10 shrink-0 items-center rounded-full px-3',
                 'bg-paper text-foreground shadow-sm ring-1 ring-paper-edge',
@@ -62,7 +53,7 @@ export default function BellNotification() {
                 Notifications
             </span>
 
-            {notifications.length > 0 && (
+            {unreadAlertsCount > 0 && (
                 <span
                     aria-hidden="true"
                     className={cn(
@@ -73,9 +64,9 @@ export default function BellNotification() {
                         'group-hover:ring-accent',
                     )}
                 >
-                    {notifications.length > 99 ? '99+' : notifications.length}
+                    {unreadAlertsCount > 99 ? '99+' : unreadAlertsCount}
                 </span>
             )}
-        </button>
+        </Link>
     );
 }

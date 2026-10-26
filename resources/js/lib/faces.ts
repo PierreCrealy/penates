@@ -61,6 +61,8 @@ const FACE_BY_COMPONENT: Record<string, FaceId> = {
     'products/index': 'stock',
     'storages/index': 'stock',
     'movements/index': 'stock',
+    'alerts/index': 'stock',
+    'settings/index': 'stock',
 };
 
 export function resolveFace(component: string): FaceDefinition {

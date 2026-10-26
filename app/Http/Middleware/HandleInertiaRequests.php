@@ -2,7 +2,7 @@
 
 namespace App\Http\Middleware;
 
-use App\Models\Notification;
+use App\Models\Alert;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -38,8 +38,8 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
-        $previousUrl    = $request->session()->get('_previous.url');
-        $currentRoute   = $request->route()->getName();
+        $previousUrl = $request->session()->get('_previous.url');
+        $currentRoute = $request->route()?->getName();
         $hasPreviousUrl = $previousUrl && in_array($currentRoute, self::ROUTES_WITH_RETURN);
 
         return [
@@ -48,7 +48,7 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
-            'notifications' => Notification::whereNull('seen_at')->orderByDesc('created_at')->get(),
+            'unreadAlertsCount' => fn (): int => Alert::unseen()->count(),
             'previousUrl' => $hasPreviousUrl ? $previousUrl : null,
         ];
     }

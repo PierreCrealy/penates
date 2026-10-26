@@ -2,31 +2,36 @@
 
 namespace App\Http\Controllers\Web;
 
+use App\Enums\SettingKey;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\SettingRequest;
 use App\Models\Setting;
 use Illuminate\Support\Facades\Artisan;
 use Inertia\Inertia;
+use Inertia\Response;
 
 class SettingController extends Controller
 {
-    public function index()
+    public function index(): Response
     {
-        $settings = Setting::all();
+        $settings = Setting::query()->pluck('value', 'key');
 
         return Inertia::render('settings/index', compact('settings'));
     }
 
-    public function update(SettingRequest $request, Setting $setting)
+    public function update(SettingRequest $request)
     {
-        $data = [
-            'key'   => $request->input('key'),
-            'value' => $request->input('value'),
+        $values = [
+            SettingKey::AlertsOnExpiration->value => $request->boolean(SettingKey::AlertsOnExpiration->value),
+            SettingKey::ExpirationWarningDays->value => $request->integer(SettingKey::ExpirationWarningDays->value),
+            SettingKey::AlertsMails->value => array_values(array_unique($request->validated(SettingKey::AlertsMails->value))),
         ];
 
-        $setting->update($data);
+        foreach ($values as $key => $value) {
+            Setting::query()->updateOrCreate(['key' => $key], ['value' => $value]);
+        }
 
-        return redirect()->route('settings.index');
+        return redirect()->route('settings.index')->with('success', 'Settings have been updated.');
     }
 
     public function reset()
@@ -39,7 +44,6 @@ class SettingController extends Controller
             '--force' => true, // required to run on production
         ]);
 
-        return redirect()->route('settings.index');
+        return redirect()->route('settings.index')->with('success', 'Settings have been reset.');
     }
-
 }

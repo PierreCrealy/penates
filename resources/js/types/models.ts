@@ -46,20 +46,23 @@ export type Grocery = {
     updated_at: string;
 };
 
-export type Setting = {
-    id: number;
-    key: string;
-    value: string;
-    created_at: string;
-    updated_at: string;
+export type Settings = {
+    alerts_on_expiration: boolean;
+    expiration_warning_days: number;
+    alerts_mails: string[];
 };
 
-export type Notification = {
+export type AlertType = 'expiring_soon' | 'out_of_stock';
+
+export type Alert = {
     id: number;
+    type: AlertType;
+    product_id: number | null;
+    reference: string;
     title: string;
-    content: string;
-    seen_at: string;
+    content: string | null;
+    url: string | null;
+    seen_at: string | null;
     created_at: string;
     updated_at: string;
 };
-

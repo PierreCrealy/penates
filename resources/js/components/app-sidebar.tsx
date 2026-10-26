@@ -23,7 +23,6 @@ import { index as movementsIndex } from '@/routes/movements';
 import { index as productsIndex } from '@/routes/products';
 import { index as settingsIndex } from '@/routes/settings';
 import { index as storagesIndex } from '@/routes/storages';
-import { Notification } from '@/types';
 
 /**
  * Entrees de navigation du verso. Un seul endroit a editer pour faire evoluer

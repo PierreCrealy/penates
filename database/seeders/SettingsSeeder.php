@@ -2,15 +2,16 @@
 
 namespace Database\Seeders;
 
+use App\Enums\SettingKey;
 use App\Models\Setting;
 use Illuminate\Database\Seeder;
 
 class SettingsSeeder extends Seeder
 {
     const DEFAULT_SETTINGS = [
-        'alerts_on_stocks' => 1,
-        'alerts_on_expired' => 1,
-        'alerts_mails' => ''
+        SettingKey::AlertsOnExpiration->value => 1,
+        SettingKey::ExpirationWarningDays->value => 1,
+        SettingKey::AlertsMails->value => [],
     ];
 
     public function run(): void
