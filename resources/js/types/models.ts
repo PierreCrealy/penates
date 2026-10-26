@@ -45,3 +45,21 @@ export type Grocery = {
     created_at: string;
     updated_at: string;
 };
+
+export type Setting = {
+    id: number;
+    key: string;
+    value: string;
+    created_at: string;
+    updated_at: string;
+};
+
+export type Notification = {
+    id: number;
+    title: string;
+    content: string;
+    seen_at: string;
+    created_at: string;
+    updated_at: string;
+};
+

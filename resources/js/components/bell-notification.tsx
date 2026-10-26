@@ -1,6 +1,14 @@
+import { router, usePage } from '@inertiajs/react';
 import { Bell } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
+
+import { index as notificationsIndex } from '@/routes/notifications';
+import type { Notification } from '@/types';
+
+interface PageProps {
+    notifications: Notification[];
+}
 
 /**
  * Cloche de notifications, a gauche du bouton de navigation dans le bloc fixe
@@ -15,17 +23,25 @@ import { cn } from '@/lib/utils';
  * pastille, toujours visible et cliquable.
  */
 export default function BellNotification() {
+    const { notifications } = usePage().props as unknown as PageProps;
+
     const handleClick = () => {
-        console.log('click');
+        router.get(notificationsIndex.url(), {
+            preserveScroll: true
+        });
     };
 
     return (
         <button
             type="button"
-            aria-label="Voir mes notifications"
+            aria-label={
+                notifications.length > 0
+                    ? `Voir mes notifications (${notifications.length})`
+                    : 'Voir mes notifications'
+            }
             onClick={handleClick}
             className={cn(
-                'group flex h-10 shrink-0 items-center rounded-full px-3',
+                'relative group flex h-10 shrink-0 items-center rounded-full px-3',
                 'bg-paper text-foreground shadow-sm ring-1 ring-paper-edge',
                 'text-xs font-medium transition-all duration-300 ease-out',
                 'hover:bg-accent hover:text-accent-foreground',
@@ -33,6 +49,7 @@ export default function BellNotification() {
             )}
         >
             <Bell size={18} strokeWidth={2} className="shrink-0" />
+
             <span
                 className={cn(
                     'ml-0 max-w-0 overflow-hidden whitespace-nowrap opacity-0',
@@ -44,6 +61,21 @@ export default function BellNotification() {
             >
                 Notifications
             </span>
+
+            {notifications.length > 0 && (
+                <span
+                    aria-hidden="true"
+                    className={cn(
+                        'absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center',
+                        'rounded-full bg-primary px-1',
+                        'text-[10px] leading-none font-semibold text-primary-foreground',
+                        'ring-2 ring-paper transition-colors duration-300',
+                        'group-hover:ring-accent',
+                    )}
+                >
+                    {notifications.length > 99 ? '99+' : notifications.length}
+                </span>
+            )}
         </button>
     );
 }
