@@ -24,6 +24,11 @@ export type FaceDefinition = {
     url: string;
     /** Le recto (liste de courses) se veut nu ; le verso porte la navigation. */
     hasSidebar: boolean;
+    /** Icones de l'onglet et de l'ecran d'accueil, accordees a la tonalite. */
+    icons: {
+        favicon: string;
+        touch: string;
+    };
 };
 
 export const FACES: Record<FaceId, FaceDefinition> = {
@@ -33,6 +38,10 @@ export const FACES: Record<FaceId, FaceDefinition> = {
         tone: 'light',
         url: groceriesIndex.url(),
         hasSidebar: false,
+        icons: {
+            favicon: '/favicon-light.png',
+            touch: '/apple-touch-icon-light.png',
+        },
     },
     stock: {
         id: 'stock',
@@ -40,6 +49,10 @@ export const FACES: Record<FaceId, FaceDefinition> = {
         tone: 'dark',
         url: homeIndex.url(),
         hasSidebar: true,
+        icons: {
+            favicon: '/favicon-dark.png',
+            touch: '/apple-touch-icon-dark.png',
+        },
     },
 };
 

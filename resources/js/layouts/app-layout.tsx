@@ -50,6 +50,16 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         root.classList.toggle('light', chromeFace.tone !== 'dark');
     }, [chromeFace.tone]);
 
+    /* L'onglet et l'icone d'ecran d'accueil suivent la feuille au premier plan. */
+    React.useEffect(() => {
+        document
+            .querySelector('link[rel="icon"]')
+            ?.setAttribute('href', chromeFace.icons.favicon);
+        document
+            .querySelector('link[rel="apple-touch-icon"]')
+            ?.setAttribute('href', chromeFace.icons.touch);
+    }, [chromeFace.icons]);
+
     return (
         <div
             className={cn(
