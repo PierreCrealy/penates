@@ -40,7 +40,7 @@ type StorageOverview = {
     toConsumeCount: number;
 };
 
-type StockProps = {
+type HomeIndexProps = {
     overview: Overview;
     priorityProducts: PriorityProduct[];
     storages: StorageOverview[];
@@ -107,11 +107,11 @@ function DaysLeftBadge({
     );
 }
 
-export default function Stock({
+export default function HomeIndex({
     overview,
     priorityProducts,
     storages,
-}: StockProps) {
+}: HomeIndexProps) {
     const { unreadAlertsCount } = usePage().props as unknown as {
         unreadAlertsCount: number;
     };
@@ -252,4 +252,4 @@ export default function Stock({
     );
 }
 
-Stock.layout = (page: React.ReactNode) => <AppLayout>{page}</AppLayout>;
+HomeIndex.layout = (page: React.ReactNode) => <AppLayout>{page}</AppLayout>;

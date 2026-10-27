@@ -59,6 +59,6 @@ class HomeController extends Controller
                 ];
             });
 
-        return Inertia::render('stock', compact('overview', 'priorityProducts', 'storages'));
+        return Inertia::render('index', compact('overview', 'priorityProducts', 'storages'));
     }
 }

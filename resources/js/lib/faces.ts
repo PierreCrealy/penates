@@ -57,7 +57,7 @@ export const DEFAULT_FACE_ID: FaceId = 'shopping-list';
  */
 const FACE_BY_COMPONENT: Record<string, FaceId> = {
     'shopping-list': 'shopping-list',
-    stock: 'stock',
+    'index': 'stock',
     'products/index': 'stock',
     'storages/index': 'stock',
     'movements/index': 'stock',
