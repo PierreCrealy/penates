@@ -5,6 +5,7 @@ import {
     Menu,
     Refrigerator,
     Salad,
+    SlidersVertical,
 } from 'lucide-react';
 import * as React from 'react';
 
@@ -20,6 +21,7 @@ import { cn } from '@/lib/utils';
 import { index as homeIndex } from '@/routes/home';
 import { index as movementsIndex } from '@/routes/movements';
 import { index as productsIndex } from '@/routes/products';
+import { index as settingsIndex } from '@/routes/settings';
 import { index as storagesIndex } from '@/routes/storages';
 
 /**
@@ -31,6 +33,7 @@ const NAV_ITEMS = [
     { label: 'Produits', url: productsIndex.url(), icon: Salad },
     { label: 'Stockages', url: storagesIndex.url(), icon: Refrigerator },
     { label: 'Mouvements', url: movementsIndex.url(), icon: ArrowUpDown },
+    { label: 'Paramètres', url: settingsIndex.url(), icon: SlidersVertical },
 ];
 
 function isCurrent(currentUrl: string, target: string): boolean {
@@ -110,15 +113,6 @@ export type SidebarTriggerProps = {
  */
 export function SidebarTrigger({ onClick }: SidebarTriggerProps) {
     return (
-        /*
-         * Bloc ancre par son bord DROIT : la largeur ne peut croitre que vers la
-         * gauche. Quand le libelle de la cloche se deploie au survol, le bouton
-         * de navigation — dernier enfant — reste donc exactement en place.
-         *
-         * Pas de hauteur imposee ici : c'est le plus grand enfant qui la donne,
-         * et les deux ont le meme gabarit (size-10 / h-10) pour que le bouton
-         * retrouve sa position d'origine au pixel pres.
-         */
         <div className="fixed top-6 right-6 z-40 flex items-center gap-3 md:top-10 md:right-10">
             <BellNotification />
 

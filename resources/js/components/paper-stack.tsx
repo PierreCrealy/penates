@@ -121,8 +121,9 @@ export default function PaperStack({ stack, children }: PaperStackProps) {
                         key={slot}
                         aria-hidden={isLive || isArriving ? undefined : true}
                         className={cn(
-                            'absolute inset-0 flex flex-col overflow-hidden rounded-xl',
-                            'bg-paper text-foreground shadow-sm ring-1 ring-paper-edge',
+                            /* Plein ecran sur mobile : ni arrondi ni liseré, la feuille est l'ecran. */
+                            'absolute inset-0 flex flex-col overflow-hidden md:rounded-xl',
+                            'bg-paper text-foreground shadow-sm md:ring-1 md:ring-paper-edge',
                             /* Tailwind v4 ecrit les proprietes autonomes `translate`/`rotate`/
                                `scale`, pas `transform` : c'est sur elles que porte la
                                transition, sinon le mouvement claque au lieu de glisser. */
@@ -137,7 +138,10 @@ export default function PaperStack({ stack, children }: PaperStackProps) {
                             transitionTimingFunction: 'var(--ease-paper)',
                         }}
                     >
-                        <div className="h-full p-6 md:p-10">
+                        {/* Sur mobile les boutons fixes (retour, cloche, menu en haut ; bascule
+                            en bas) flottent au-dessus de la feuille : le contenu leur laisse
+                            la place, 6 + 12 + 4 en haut, 6 + 12 + 6 en bas. */}
+                        <div className="h-full px-4 pt-22 pb-24 md:p-10">
                             {isDeparting && ghost !== null && (
                                 <div
                                     className="h-full"

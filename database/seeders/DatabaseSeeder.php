@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Alert;
 use App\Models\Grocery;
 use App\Models\Movement;
 use App\Models\Product;
@@ -34,5 +35,11 @@ class DatabaseSeeder extends Seeder
         Movement::factory(100)->create();
 
         Grocery::factory(25)->create();
+
+        Alert::factory(30)->recycle(Product::all())->create();
+
+        $this->call([
+            SettingsSeeder::class,
+        ]);
     }
 }

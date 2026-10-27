@@ -1,9 +1,11 @@
 <?php
 
+use App\Http\Controllers\Web\AlertController;
 use App\Http\Controllers\Web\GroceryController;
 use App\Http\Controllers\Web\HomeController;
 use App\Http\Controllers\Web\MovementController;
 use App\Http\Controllers\Web\ProductController;
+use App\Http\Controllers\Web\SettingController;
 use App\Http\Controllers\Web\StorageController;
 use Illuminate\Support\Facades\Route;
 
@@ -61,5 +63,17 @@ Route::group(['prefix' => '', 'middleware' => []], function () {
         Route::put('{grocery}', [GroceryController::class, 'update'])->name('update');
         Route::delete('{grocery}', [GroceryController::class, 'destroy'])->name('destroy');
         Route::delete('', [GroceryController::class, 'destroyAll'])->name('destroy-all');
+    });
+
+    Route::group(['prefix' => 'alerts', 'as' => 'alerts.'], function () {
+        Route::get('', [AlertController::class, 'index'])->name('index');
+        Route::put('seen-all', [AlertController::class, 'seenAll'])->name('seen-all');
+        Route::put('{alert}', [AlertController::class, 'seen'])->name('seen');
+    });
+
+    Route::group(['prefix' => 'settings', 'as' => 'settings.'], function () {
+        Route::get('', [SettingController::class, 'index'])->name('index');
+        Route::put('', [SettingController::class, 'update'])->name('update');
+        Route::put('reset', [SettingController::class, 'reset'])->name('reset');
     });
 });

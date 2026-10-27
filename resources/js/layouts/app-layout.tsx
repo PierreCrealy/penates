@@ -50,6 +50,16 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         root.classList.toggle('light', chromeFace.tone !== 'dark');
     }, [chromeFace.tone]);
 
+    /* L'onglet et l'icone d'ecran d'accueil suivent la feuille au premier plan. */
+    React.useEffect(() => {
+        document
+            .querySelector('link[rel="icon"]')
+            ?.setAttribute('href', chromeFace.icons.favicon);
+        document
+            .querySelector('link[rel="apple-touch-icon"]')
+            ?.setAttribute('href', chromeFace.icons.touch);
+    }, [chromeFace.icons]);
+
     return (
         <div
             className={cn(
@@ -59,7 +69,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         >
             <ReturnBackButton />
 
-            <main className="mx-auto flex h-full w-full max-w-5xl flex-1 p-4 md:p-8 lg:p-12">
+            {/* Plein ecran sur mobile. Des md, la bande du haut est reservee aux
+                boutons fixes (top-10 + h-12 + 4) : la feuille commence en dessous
+                et ses actions ne passent plus sous la cloche ni le menu. */}
+            <main className="mx-auto flex h-full w-full max-w-5xl flex-1 md:px-8 md:pt-26 md:pb-8 lg:px-12 lg:pb-12">
                 <PaperStack stack={stack}>{children}</PaperStack>
             </main>
 
